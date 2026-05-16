@@ -1,0 +1,265 @@
+
+
+body {
+  background-color: #f3f4f6;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: rgb(255, 255, 255);
+  padding: 30px;
+  width: 450px;
+color: #fff;
+  border-radius: 20px; 
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.flex-column label {
+  font-weight: 600;
+  color: #151717;
+}
+
+.inputForm {
+  border: 1.5px solid #ecedec;
+  border-radius: 10px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  transition: 0.2s ease-in-out;
+}
+
+.inputForm:focus-within {
+  border: 1.5px solid #2d79f3;
+}
+
+.input {
+  margin-left: 10px;
+  border: none;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+}
+
+.input:focus {
+  outline: none;
+}
+
+.flex-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.span {
+  color: #2d79f3;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.button-submit {
+  margin-top: 20px;
+  height: 50px;
+  border: none;
+  border-radius: 10px;
+  background-color: #151717;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.button-submit:hover {
+  background-color: #2d79f3;
+}
+
+.p {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.line {
+  position: relative;
+}
+
+.line::before,
+.line::after {
+  content: "";
+  position: absolute;
+  width: 35%;
+  height: 1px;
+  background-color: #ddd;
+  top: 50%;
+}
+
+.line::before {
+  left: 0;
+}
+
+.line::after {
+  right: 0;
+}
+
+.btn {
+  margin-top: 10px;
+  width: 48%;
+  height: 50px;
+  border-radius: 10px;
+  border: 1px solid #ededef;
+  background-color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  border: 1px solid #2d79f3;
+}
+.social-buttons {
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.social-btn svg {
+  flex-shrink: 0;
+}
+
+/* Success Popup Overlay */
+.success-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+/* Success Popup */
+.success-popup {
+  background: white;
+  padding: 40px 50px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.4s ease;
+  max-width: 400px;
+  width: 90%;
+}
+
+/* Success Icon */
+.success-icon {
+  margin-bottom: 20px;
+  animation: scaleIn 0.5s ease;
+}
+
+/* Success Title */
+.success-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #151717;
+  margin-bottom: 15px;
+}
+
+/* Success Message */
+.success-message {
+  font-size: 16px;
+  color: #6b7280;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+/* Success Button */
+.success-button {
+  width: 100%;
+  height: 50px;
+  border: none;
+  border-radius: 12px;
+  background-color: #10B981;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.success-button:hover {
+  background-color: #059669;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+}
+
+/* Popup Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Responsive Popup */
+@media (max-width: 500px) {
+  .success-popup {
+    padding: 30px 25px;
+  }
+
+  .success-title {
+    font-size: 24px;
+  }
+
+  .success-message {
+    font-size: 14px;
+  }
+}

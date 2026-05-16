@@ -1,0 +1,370 @@
+/* Saved Chat CSS */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.saved-chat-container {
+  display: flex;
+  height: 100vh;
+  background-color: #0f0f0f;
+}
+
+.saved-chat-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.saved-chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 32px;
+  background-color: #1a1a1a;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.saved-chat-header h1 {
+  color: white;
+  font-size: 28px;
+  font-weight: 700;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background-color: #2a2a2a;
+  border-radius: 12px;
+  padding: 12px 16px;
+  width: 400px;
+  border: 1px solid #333333;
+}
+
+.search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: #9ca3af;
+}
+
+.search-icon {
+  color: #9ca3af;
+  font-size: 16px;
+}
+
+.saved-chat-content {
+  flex: 1;
+  padding: 32px;
+  overflow-y: auto;
+}
+
+.chats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 24px;
+}
+
+.no-chats {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #9ca3af;
+}
+
+.no-chats-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+}
+
+.no-chats h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+  color: white;
+}
+
+.no-chats p {
+  font-size: 16px;
+}
+
+.chat-card {
+  background-color: #1a1a1a;
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid #2a2a2a;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.chat-card:hover {
+  background-color: #222222;
+  border-color: #333333;
+  transform: translateY(-2px);
+}
+
+.chat-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.chat-mode-icon {
+  font-size: 16px;
+}
+
+.chat-mode {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6366f1;
+  background-color: rgba(99, 102, 241, 0.1);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.chat-date {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-left: auto;
+}
+
+.chat-title {
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.chat-preview {
+  color: #b0b0b0;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.chat-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid #2a2a2a;
+}
+
+.message-count {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.chat-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.action-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.load-btn {
+  background-color: #6366f1;
+  color: white;
+}
+
+.load-btn:hover {
+  background-color: #5558e3;
+}
+
+.delete-btn {
+  background-color: transparent;
+  color: #ef4444;
+  border: 1px solid #ef4444;
+}
+
+.delete-btn:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+.chat-detail {
+  background-color: #1a1a1a;
+  border-radius: 16px;
+  padding: 32px;
+  border: 1px solid #2a2a2a;
+}
+
+.chat-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.back-btn {
+  background-color: transparent;
+  color: white;
+  border: 1px solid #333333;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.back-btn:hover {
+  background-color: #2a2a2a;
+}
+
+.chat-detail-header h2 {
+  color: white;
+  font-size: 24px;
+  font-weight: 600;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.chat-detail-info {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.detail-mode {
+  font-size: 14px;
+  color: #6366f1;
+  background-color: rgba(99, 102, 241, 0.1);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.detail-date {
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+.detail-count {
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+.chat-detail-preview {
+  background-color: #222222;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+.chat-detail-preview p {
+  color: #b0b0b0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.chat-detail-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.restore-btn {
+  background-color: #6366f1;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.restore-btn:hover {
+  background-color: #5558e3;
+}
+
+.export-btn {
+  background-color: transparent;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: 1px solid #333333;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.export-btn:hover {
+  background-color: #2a2a2a;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .chats-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+  
+  .search-bar {
+    width: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .saved-chat-header {
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+  }
+  
+  .search-bar {
+    width: 100%;
+  }
+  
+  .saved-chat-content {
+    padding: 20px;
+  }
+  
+  .chats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .chat-detail-header {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  
+  .chat-detail-actions {
+    flex-direction: column;
+  }
+  
+  .chat-detail-actions button {
+    width: 100%;
+  }
+}

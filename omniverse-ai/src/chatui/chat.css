@@ -1,0 +1,519 @@
+/* Chat UI CSS - Dark Theme */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.chatui-container {
+  display: flex;
+  height: 100vh;
+  background-color: #1a1a1a;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  color: white;
+}
+
+.chatui-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.chatui-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  background-color: #1a1a1a;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.chatui-header h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: white;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.new-chat-btn,
+.save-chat-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background-color: #2a2a2a;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.new-chat-btn:hover {
+  background-color: #3a3a3a;
+  border-color: #4a4a4a;
+}
+
+.new-chat-btn span:first-child {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.chatui-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.welcome-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 800px;
+}
+
+.welcome-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.welcome-content h2 {
+  font-size: 32px;
+  font-weight: 600;
+  color: white;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.welcome-content p {
+  font-size: 16px;
+  color: #b0b0b0;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.prompt-suggestions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.prompt-btn {
+  padding: 16px 24px;
+  background-color: #2a2a2a;
+  border: 1px solid #3a3a3a;
+  border-radius: 12px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+}
+
+.prompt-btn:hover {
+  background-color: #3a3a3a;
+  border-color: #4a4a4a;
+  transform: translateY(-2px);
+}
+
+.prompt-btn:active {
+  transform: translateY(0);
+}
+
+.message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 800px;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  max-width: 70%;
+  animation: slideIn 0.3s ease;
+}
+
+.message.user {
+  align-self: flex-end;
+}
+
+.message.assistant {
+  align-self: flex-start;
+}
+
+.message-content {
+  padding: 16px 20px;
+  border-radius: 16px;
+  font-size: 15px;
+  line-height: 1.5;
+  word-wrap: break-word;
+  color: white;
+}
+
+/* Formatted HTML styles */
+.message-content strong {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.message-content em {
+  font-style: italic;
+  color: #e0e0e0;
+}
+
+.message-content h1,
+.message-content h2,
+.message-content h3 {
+  margin-top: 16px;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.message-content h1 {
+  font-size: 20px;
+  border-bottom: 2px solid #4a9eff;
+  padding-bottom: 8px;
+}
+
+.message-content h2 {
+  font-size: 18px;
+  border-bottom: 1px solid #3a3a3a;
+  padding-bottom: 6px;
+}
+
+.message-content h3 {
+  font-size: 16px;
+}
+
+.message-content ul,
+.message-content ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+
+.message-content li {
+  margin: 6px 0;
+  line-height: 1.6;
+}
+
+.message-content ul li::marker {
+  color: #4a9eff;
+}
+
+.message-content code {
+  background-color: #2a2a2a;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  color: #ff9f43;
+}
+
+.message-content pre {
+  background-color: #1a1a1a;
+  padding: 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 12px 0;
+  border: 1px solid #3a3a3a;
+}
+
+.message-content pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: 13px;
+  color: #00ff88;
+}
+
+.message-content br {
+  display: block;
+  margin: 8px 0;
+  content: "";
+}
+
+.message.user .message-content {
+  background-color: #2a2a2a;
+  border-bottom-right-radius: 4px;
+}
+
+.message.assistant .message-content {
+  background-color: #333333;
+  border: 1px solid #3a3a3a;
+  border-bottom-left-radius: 4px;
+}
+
+.message-timestamp {
+  font-size: 11px;
+  color: #808080;
+  margin-top: 6px;
+  padding: 0 8px;
+}
+
+.message.user .message-timestamp {
+  text-align: right;
+}
+
+.uploaded-files {
+  align-self: flex-start;
+  background-color: #2a2a2a;
+  border: 1px solid #3a3a3a;
+  border-radius: 12px;
+  padding: 16px;
+  max-width: 70%;
+}
+
+.uploaded-files h4 {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid #3a3a3a;
+}
+
+.file-item:last-child {
+  border-bottom: none;
+}
+
+.file-icon {
+  font-size: 16px;
+}
+
+.file-name {
+  flex: 1;
+  font-size: 14px;
+  color: white;
+  font-weight: 500;
+}
+
+.file-size {
+  font-size: 12px;
+  color: #808080;
+}
+
+.chatui-input-section {
+  padding: 20px 30px;
+  background-color: #1a1a1a;
+  border-top: 1px solid #2a2a2a;
+}
+
+/* Update ChatInput styles for dark theme */
+.chatui-input-section .chat-input-container {
+  background: rgba(42, 42, 42, 0.95);
+  border: 1px solid rgba(58, 58, 58, 0.2);
+}
+
+.chatui-input-section .chat-input-wrapper {
+  background: #2a2a2a;
+  border: 1px solid #3a3a3a;
+}
+
+.chatui-input-section .chat-input-wrapper:focus-within {
+  border-color: #4a9eff;
+  box-shadow: 0 0 0 3px rgba(74, 158, 255, 0.1);
+}
+
+.chatui-input-section .chat-input {
+  color: white;
+}
+
+.chatui-input-section .chat-input::placeholder {
+  color: #808080;
+}
+
+.chatui-input-section .input-button {
+  background: #333333;
+  color: #b0b0b0;
+}
+
+.chatui-input-section .input-button:hover {
+  background: #3a3a3a;
+  color: white;
+}
+
+.chatui-input-section .document-button:hover {
+  background: #1e3a5f;
+  color: #4a9eff;
+}
+
+.chatui-input-section .voice-button.recording {
+  background: #dc2626;
+  color: white;
+}
+
+.chatui-input-section .send-button {
+  background: #4a9eff;
+  color: white;
+}
+
+.chatui-input-section .send-button:hover:not(:disabled) {
+  background: #3a8eef;
+}
+
+.chatui-input-section .voice-indicator {
+  background: #7f1d1d;
+  border: 1px solid #991b1b;
+  color: #fca5a5;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .chatui-header {
+    padding: 15px 20px;
+  }
+  
+  .chatui-header h1 {
+    font-size: 20px;
+  }
+  
+  .new-chat-btn {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  
+  .chatui-messages {
+    padding: 30px 20px;
+  }
+  
+  .welcome-content h2 {
+    font-size: 28px;
+  }
+  
+  .welcome-content p {
+    font-size: 15px;
+  }
+  
+  .prompt-suggestions {
+    gap: 12px;
+  }
+  
+  .prompt-btn {
+    padding: 12px 18px;
+    font-size: 13px;
+  }
+  
+  .message {
+    max-width: 85%;
+  }
+  
+  .uploaded-files {
+    max-width: 85%;
+  }
+  
+  .chatui-input-section {
+    padding: 15px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chatui-header {
+    padding: 12px 15px;
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+  
+  .chatui-header h1 {
+    font-size: 18px;
+    text-align: center;
+  }
+  
+  .new-chat-btn {
+    justify-content: center;
+  }
+  
+  .chatui-messages {
+    padding: 20px 15px;
+  }
+  
+  .welcome-content h2 {
+    font-size: 24px;
+  }
+  
+  .welcome-content p {
+    font-size: 14px;
+  }
+  
+  .prompt-suggestions {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .prompt-btn {
+    padding: 14px 16px;
+    font-size: 14px;
+    width: 100%;
+  }
+  
+  .message {
+    max-width: 90%;
+  }
+  
+  .uploaded-files {
+    max-width: 90%;
+  }
+  
+  .chatui-input-section {
+    padding: 12px 15px;
+  }
+}
+
+/* Scrollbar Styling */
+.chatui-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chatui-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chatui-messages::-webkit-scrollbar-thumb {
+  background: #3a3a3a;
+  border-radius: 3px;
+}
+
+.chatui-messages::-webkit-scrollbar-thumb:hover {
+  background: #4a4a4a;
+}

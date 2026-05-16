@@ -1,0 +1,287 @@
+/* Sidebar.css */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  background-color: #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: 0.3s;
+  border-right: 1px solid #2a2a2a;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 20px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.logo-image {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+}
+
+.logo-text {
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.logo-subtitle {
+  color: #9ca3af;
+  font-size: 10px;
+  font-weight: 500;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  letter-spacing: 0.5px;
+  text-align: center;
+  margin-top: -4px;
+}
+
+/* Menu */
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px 12px;
+  flex: 1;
+}
+
+/* Menu Item */
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #b0b0b0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* Hover */
+.menu-item:hover {
+  background-color: #2a2a2a;
+  color: white;
+}
+
+/* Active */
+.menu-item.active {
+  background-color: #333333;
+  color: white;
+}
+
+/* Icon */
+.icon {
+  font-size: 18px;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* Text */
+.text {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Dropdown Arrow */
+.dropdown-arrow {
+  font-size: 10px;
+  margin-left: auto;
+  transition: transform 0.2s ease;
+}
+
+.dropdown-toggle.open .dropdown-arrow {
+  transform: rotate(90deg);
+}
+
+/* Modes Dropdown */
+.modes-dropdown {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-left: 12px;
+  margin-top: 4px;
+  background-color: #222222;
+  border-radius: 8px;
+  padding: 8px;
+  border: 1px solid #333333;
+}
+
+/* Dropdown Item */
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #b0b0b0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.dropdown-item:hover {
+  background-color: #333333;
+  color: white;
+}
+
+.dropdown-item.active {
+  background-color: #444444;
+  color: white;
+  border-left: 3px solid #6366f1;
+}
+
+/* Dropdown Icon */
+.dropdown-icon {
+  font-size: 16px;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* Dropdown Content */
+.dropdown-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+/* Dropdown Text */
+.dropdown-text {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Dropdown Description */
+.dropdown-description {
+  font-size: 11px;
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+/* Bottom Section */
+.bottom-section {
+  padding: 20px 12px;
+  border-top: 1px solid #2a2a2a;
+}
+
+/* Logout */
+.logout {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #b0b0b0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.logout:hover {
+  background-color: #2a2a2a;
+  color: white;
+}
+
+.logout-icon {
+  font-size: 18px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.logout-text {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 200px;
+  }
+  
+  .logo {
+    padding: 16px 12px;
+  }
+  
+  .logo-text {
+    font-size: 16px;
+  }
+  
+  .menu {
+    padding: 12px 8px;
+  }
+  
+  .menu-item {
+    padding: 12px 12px;
+    gap: 12px;
+  }
+  
+  .text {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar {
+    width: 60px;
+  }
+  
+  .logo-text,
+  .logo-subtitle,
+  .text,
+  .logout-text {
+    display: none;
+  }
+  
+  .logo {
+    justify-content: center;
+    padding: 16px 8px;
+  }
+  
+  .logo-image {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .menu {
+    padding: 12px 4px;
+  }
+  
+  .menu-item {
+    justify-content: center;
+    padding: 12px;
+    gap: 0;
+  }
+  
+  .logout {
+    justify-content: center;
+    padding: 12px;
+    gap: 0;
+  }
+}

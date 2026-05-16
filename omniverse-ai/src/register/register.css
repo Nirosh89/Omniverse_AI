@@ -1,0 +1,331 @@
+/* register.css */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f3f4f6;
+}
+
+/* Container */
+.register-container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background-color: #f3f4f6;
+}
+
+/* Form */
+.form {
+  width: 100%;
+  max-width: 430px;
+  background: #ffffff;
+  padding: 35px 30px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Title */
+.title {
+  font-size: 30px;
+  font-weight: 700;
+  color: #151717;
+  position: relative;
+  padding-left: 30px;
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+
+/* Blue Dot */
+.title::before,
+.title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  border-radius: 50%;
+  background-color: #2d79f3;
+}
+
+.title::before {
+  width: 16px;
+  height: 16px;
+}
+
+.title::after {
+  width: 16px;
+  height: 16px;
+  animation: pulse 1.2s linear infinite;
+}
+
+/* Description */
+.message {
+  font-size: 14px;
+  color: #6b7280;
+  line-height: 1.5;
+  margin-top: -5px;
+  margin-left: 60px;
+}
+
+/* Flex */
+.flex {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+}
+
+.flex label {
+  flex: 1;
+}
+
+/* Label */
+.form label {
+  position: relative;
+  width: 100%;
+  display: block;
+}
+
+/* Input */
+.form label .input {
+  width: 100%;
+  height: 55px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 12px;
+  outline: none;
+  padding: 18px 15px 0 15px;
+  font-size: 15px;
+  color: #151717;
+  background-color: #ffffff;
+  transition: 0.3s ease;
+}
+
+/* Focus */
+.form label .input:focus {
+  border-color: #2d79f3;
+  box-shadow: 0 0 0 3px rgba(45, 121, 243, 0.1);
+}
+
+/* Floating Label */
+.form label span {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  color: #6b7280;
+  pointer-events: none;
+  transition: 0.3s ease;
+  background-color: white;
+  padding: 0 5px;
+}
+
+/* Float animation */
+.form label .input:focus + span,
+.form label .input:not(:placeholder-shown) + span {
+  top: 0;
+  transform: translateY(-50%);
+  font-size: 12px;
+  font-weight: 600;
+  color: #2d79f3;
+}
+
+/* Error Message */
+.error-message {
+  color: #dc2626;
+  font-size: 14px;
+  text-align: center;
+  margin-top: -5px;
+}
+
+/* Button */
+.submit {
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: 12px;
+  background-color: #151717;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.submit:hover {
+  background-color: #2d79f3;
+}
+
+.submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Signin */
+.signin {
+  text-align: center;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.signin a {
+  color: #2d79f3;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.signin a:hover {
+  text-decoration: underline;
+}
+
+/* Animation */
+@keyframes pulse {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .form {
+    padding: 30px 20px;
+  }
+
+  .flex {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .title {
+    font-size: 26px;
+  }
+}
+
+/* Success Popup Overlay */
+.success-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+/* Success Popup */
+.success-popup {
+  background: white;
+  padding: 40px 50px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.4s ease;
+  max-width: 400px;
+  width: 90%;
+}
+
+/* Success Icon */
+.success-icon {
+  margin-bottom: 20px;
+  animation: scaleIn 0.5s ease;
+}
+
+/* Success Title */
+.success-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #151717;
+  margin-bottom: 15px;
+}
+
+/* Success Message */
+.success-message {
+  font-size: 16px;
+  color: #6b7280;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+/* Success Button */
+.success-button {
+  width: 100%;
+  height: 50px;
+  border: none;
+  border-radius: 12px;
+  background-color: #10B981;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.success-button:hover {
+  background-color: #059669;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+}
+
+/* Popup Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Responsive Popup */
+@media (max-width: 500px) {
+  .success-popup {
+    padding: 30px 25px;
+  }
+
+  .success-title {
+    font-size: 24px;
+  }
+
+  .success-message {
+    font-size: 14px;
+  }
+}

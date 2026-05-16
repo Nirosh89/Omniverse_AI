@@ -1,0 +1,247 @@
+.chat-input-container {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.chat-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: white;
+  border-radius: 15px;
+  border: 2px solid #e5e7eb;
+  transition: all 0.3s ease;
+}
+
+.chat-input-wrapper:focus-within {
+  border-color: #2d79f3;
+  box-shadow: 0 0 0 3px rgba(45, 121, 243, 0.1);
+}
+
+.chat-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #151717;
+  background: transparent;
+  min-height: 44px;
+  max-height: 120px;
+  padding: 10px 0;
+}
+
+.chat-input::placeholder {
+  color: #9ca3af;
+}
+
+.chat-input:focus {
+  outline: none;
+}
+
+.input-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 12px;
+  background: #f3f4f6;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.input-button:hover {
+  background: #e5e7eb;
+  color: #151717;
+  transform: translateY(-1px);
+}
+
+.input-button:active {
+  transform: translateY(0);
+}
+
+.document-button:hover {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.voice-button {
+  position: relative;
+}
+
+.voice-button.recording {
+  background: #ef4444;
+  color: white;
+  animation: pulse 1.5s infinite;
+}
+
+.voice-button.recording:hover {
+  background: #dc2626;
+}
+
+.send-button {
+  background: #2d79f3;
+  color: white;
+}
+
+.send-button:hover:not(:disabled) {
+  background: #2563eb;
+  transform: translateY(-1px);
+}
+
+.send-button:disabled {
+  background: #d1d5db;
+  color: #9ca3af;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.voice-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.recording-dot {
+  width: 8px;
+  height: 8px;
+  background: #dc2626;
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .chat-input-container {
+    padding: 15px;
+    border-radius: 15px;
+  }
+  
+  .chat-input-wrapper {
+    gap: 8px;
+    padding: 10px;
+  }
+  
+  .input-button {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+  
+  .chat-input {
+    font-size: 14px;
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chat-input-container {
+    padding: 10px;
+    border-radius: 12px;
+  }
+  
+  .chat-input-wrapper {
+    gap: 6px;
+    padding: 8px;
+  }
+  
+  .input-button {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+  
+  .chat-input {
+    font-size: 13px;
+    min-height: 36px;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .chat-input-container {
+    background: rgba(31, 41, 55, 0.95);
+    border: 1px solid rgba(75, 85, 99, 0.2);
+  }
+  
+  .chat-input-wrapper {
+    background: #1f2937;
+    border-color: #374151;
+  }
+  
+  .chat-input-wrapper:focus-within {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  }
+  
+  .chat-input {
+    color: #f9fafb;
+  }
+  
+  .chat-input::placeholder {
+    color: #9ca3af;
+  }
+  
+  .input-button {
+    background: #374151;
+    color: #9ca3af;
+  }
+  
+  .input-button:hover {
+    background: #4b5563;
+    color: #f9fafb;
+  }
+  
+  .send-button {
+    background: #3b82f6;
+  }
+  
+  .send-button:hover:not(:disabled) {
+    background: #2563eb;
+  }
+  
+  .voice-indicator {
+    background: #7f1d1d;
+    border-color: #991b1b;
+    color: #fca5a5;
+  }
+}
